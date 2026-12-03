@@ -19,6 +19,12 @@ cp .env.example .env   # then set ANTHROPIC_API_KEY
 
 Without a key, Location Search and the Forecast still work; the page leaves out the Conversation.
 
+## Architecture
+
+![Forecastify architecture](docs/architecture.svg)
+
+`scripts/draw-architecture.ts` draws this diagram; `npm test` fails while the SVG is out of date.
+
 ## Scripts
 
 | Command | What it does |
@@ -31,4 +37,5 @@ Without a key, Location Search and the Forecast still work; the page leaves out 
 | `npm run typecheck` | Generate Next's route types and typecheck |
 | `npm run check` | Typecheck, lint, test and build, as CI does |
 | `npm run screenshot -- [place] [width]` | Screenshot the running dev server in headless Chrome, into `screenshots/` |
+| `npm run draw:architecture` | Redraw `docs/architecture.svg` from `scripts/draw-architecture.ts`; `-- --preview` also renders a PNG (macOS only) |
 | `npm run eval` | Check the agent's behaviour against the real Claude API (costs money; not part of `npm test`) |

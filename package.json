@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "screenshot": "node scripts/screenshot.mjs",
-    "eval": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.eval.config.ts"
+    "eval": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.eval.config.ts",
+    "draw:architecture": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/draw-architecture.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",

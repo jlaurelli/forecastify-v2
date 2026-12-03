@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 760" width="1420" height="760" role="img" aria-label="Forecastify architecture. In the browser, Home.tsx holds the Selected Location, Forecast, Unit System and Conversation and renders four panels: Location Search, Forecast Days, Conversation and Radar. The first three call same-origin API routes on the Next.js server: /api/locations and /api/forecast call Open-Meteo, and /api/conversation runs a Claude tool runner whose tools search Locations and get Forecasts. The Radar panel fetches frames from RainViewer and map tiles from Stadia Maps directly from the browser. The Unit System is remembered in localStorage, and page.tsx shows the Conversation only when an Anthropic API key is set.">
+<title>Forecastify architecture</title>
+<style>
+svg { --bg: #ffffff; --sheet: #ffffff; --zone: #eef1f5; --core: #e6edfa; --line: #c3cad6; --fg: #19202c;
+  --muted: #5a6476; --accent: #2253c4; --ext: #f7f3ec; --data: #edf5ef;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) {
+  svg { --bg: #0d1117; --sheet: #161b22; --zone: #1c222b; --core: #1b2540; --line: #3b4554; --fg: #e3e7ee;
+    --muted: #9aa4b4; --accent: #84a9ff; --ext: #262219; --data: #18261d; }
+}
+.bg { fill: var(--bg); }
+.z-browser { fill: var(--zone); stroke: var(--line); stroke-width: 1.2; }
+.z-server { fill: var(--core); stroke: var(--accent); stroke-width: 1.3; }
+.z-net { fill: var(--zone); stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 7 5; }
+.zone { font: 600 11.5px var(--sans); letter-spacing: 0.09em; text-transform: uppercase; fill: var(--muted); }
+.comp rect { fill: var(--sheet); stroke: var(--line); }
+.root rect { fill: var(--sheet); stroke: var(--accent); stroke-width: 1.4; }
+.ext rect { fill: var(--ext); stroke: var(--line); }
+.data rect { fill: var(--data); stroke: var(--line); }
+.dashed rect { stroke-dasharray: 5 4; }
+.t { font: 600 13px var(--mono); fill: var(--fg); }
+.s, .lbl { font: 11.5px var(--sans); fill: var(--muted); }
+path.flow { stroke: var(--accent); stroke-width: 1.7; fill: none; }
+path.use { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+path.dashed { stroke-dasharray: 5 4; }
+.ah-f { fill: var(--accent); }
+.ah-u { fill: var(--muted); }
+</style>
+<rect class="bg" x="0" y="0" width="1420" height="760"/>
+<defs>
+  <marker id="ah-f" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-f" d="M0 0 L10 5 L0 10 z"/></marker>
+  <marker id="ah-u" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="ah-u" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="z-browser" x="14" y="14" width="1392" height="300" rx="14"/>
+<text class="zone" x="32" y="38">Browser · React client components</text>
+<g class="root"><rect x="290" y="52" width="1090" height="50" rx="7"/>
+<text class="t" x="302" y="73">Home.tsx</text>
+<text class="s" x="302" y="90">holds the Selected Location, Forecast, Unit System and Conversation; renders the four panels below</text>
+</g>
+<g class="comp"><rect x="290" y="130" width="250" height="66" rx="7"/>
+<text class="t" x="302" y="151">LocationSearch.tsx</text>
+<text class="s" x="302" y="168">Location Search, up to</text>
+<text class="s" x="302" y="184">five Suggestions</text>
+</g>
+<g class="comp"><rect x="570" y="130" width="250" height="66" rx="7"/>
+<text class="t" x="582" y="151">ForecastDays.tsx</text>
+<text class="s" x="582" y="168">seven Forecast Days</text>
+<text class="s" x="582" y="184">UnitSystemToggle.tsx</text>
+</g>
+<g class="comp"><rect x="850" y="130" width="250" height="66" rx="7"/>
+<text class="t" x="862" y="151">ConversationPanel.tsx</text>
+<text class="s" x="862" y="168">questions and streamed</text>
+<text class="s" x="862" y="184">answers</text>
+</g>
+<g class="comp"><rect x="1130" y="130" width="250" height="66" rx="7"/>
+<text class="t" x="1142" y="151">RadarPanel.tsx</text>
+<text class="s" x="1142" y="168">animated frames on a</text>
+<text class="s" x="1142" y="184">Leaflet map (LeafletRadarMap)</text>
+</g>
+<g class="comp"><rect x="290" y="222" width="250" height="66" rx="7"/>
+<text class="t" x="302" y="243">searchLocationsViaApi.ts</text>
+<text class="s" x="302" y="260">GET /api/locations</text>
+</g>
+<g class="comp"><rect x="570" y="222" width="250" height="66" rx="7"/>
+<text class="t" x="582" y="243">getForecastViaApi.ts</text>
+<text class="s" x="582" y="260">POST /api/forecast</text>
+</g>
+<g class="comp"><rect x="850" y="222" width="250" height="66" rx="7"/>
+<text class="t" x="862" y="243">askAgent.ts</text>
+<text class="s" x="862" y="260">askAgentViaApi:</text>
+<text class="s" x="862" y="276">POST /api/conversation</text>
+</g>
+<g class="comp"><rect x="1130" y="222" width="250" height="66" rx="7"/>
+<text class="t" x="1142" y="243">getRadarFrames.ts</text>
+<text class="s" x="1142" y="260">RainViewer frame list</text>
+</g>
+<path class="flow" d="M415 104 V128" marker-end="url(#ah-f)"/>
+<path class="flow" d="M415 198 V220" marker-end="url(#ah-f)"/>
+<path class="flow" d="M695 104 V128" marker-end="url(#ah-f)"/>
+<path class="flow" d="M695 198 V220" marker-end="url(#ah-f)"/>
+<path class="flow" d="M975 104 V128" marker-end="url(#ah-f)"/>
+<path class="flow" d="M975 198 V220" marker-end="url(#ah-f)"/>
+<path class="flow" d="M1255 104 V128" marker-end="url(#ah-f)"/>
+<path class="flow" d="M1255 198 V220" marker-end="url(#ah-f)"/>
+<g class="comp"><rect x="40" y="130" width="220" height="66" rx="7"/>
+<text class="t" x="52" y="151">unitSystemPreference.ts</text>
+<text class="s" x="52" y="168">remembers the Unit System</text>
+</g>
+<g class="data"><rect x="40" y="222" width="220" height="66" rx="7"/>
+<text class="t" x="52" y="243">localStorage</text>
+<text class="s" x="52" y="260">in this browser</text>
+</g>
+<path class="flow" d="M288 92 H150 V128" marker-end="url(#ah-f)"/>
+<path class="use" d="M150 198 V220" marker-end="url(#ah-u)"/>
+<rect class="z-server" x="14" y="340" width="1392" height="250" rx="14"/>
+<text class="zone" x="32" y="364">Next.js server · Node 24</text>
+<g class="comp"><rect x="40" y="380" width="220" height="66" rx="7"/>
+<text class="t" x="52" y="401">page.tsx</text>
+<text class="s" x="52" y="418">renders Home; Conversation</text>
+<text class="s" x="52" y="434">only with ANTHROPIC_API_KEY</text>
+</g>
+<g class="comp"><rect x="290" y="380" width="250" height="66" rx="7"/>
+<text class="t" x="302" y="401">api/locations/route.ts</text>
+<text class="s" x="302" y="418">GET: Location Search</text>
+</g>
+<g class="comp"><rect x="570" y="380" width="250" height="66" rx="7"/>
+<text class="t" x="582" y="401">api/forecast/route.ts</text>
+<text class="s" x="582" y="418">POST: Forecast for a</text>
+<text class="s" x="582" y="434">Location</text>
+</g>
+<g class="comp"><rect x="850" y="380" width="250" height="66" rx="7"/>
+<text class="t" x="862" y="401">api/conversation/route.ts</text>
+<text class="s" x="862" y="418">POST: checked with zod,</text>
+<text class="s" x="862" y="434">streams the answer</text>
+</g>
+<g class="comp"><rect x="290" y="480" width="250" height="82" rx="7"/>
+<text class="t" x="302" y="501">searchLocations.ts</text>
+<text class="s" x="302" y="518">Open-Meteo geocoding</text>
+<text class="s" x="302" y="534">labelSuggestions.ts</text>
+</g>
+<g class="comp"><rect x="570" y="480" width="250" height="82" rx="7"/>
+<text class="t" x="582" y="501">getForecast.ts</text>
+<text class="s" x="582" y="518">Open-Meteo forecast</text>
+<text class="s" x="582" y="534">→ seven Forecast Days</text>
+</g>
+<g class="comp"><rect x="850" y="480" width="250" height="82" rx="7"/>
+<text class="t" x="862" y="501">answerQuestion.ts</text>
+<text class="s" x="862" y="518">Claude Opus 5.5 tool runner</text>
+<text class="s" x="862" y="534">tools: search_locations,</text>
+<text class="s" x="862" y="550">get_forecast (conversationTools.ts)</text>
+</g>
+<path class="flow" d="M415 290 V378" marker-end="url(#ah-f)"/>
+<path class="flow" d="M415 448 V478" marker-end="url(#ah-f)"/>
+<path class="flow" d="M695 290 V378" marker-end="url(#ah-f)"/>
+<path class="flow" d="M695 448 V478" marker-end="url(#ah-f)"/>
+<path class="flow" d="M975 290 V378" marker-end="url(#ah-f)"/>
+<path class="flow" d="M975 448 V478" marker-end="url(#ah-f)"/>
+<path class="flow" d="M848 521 H822" marker-end="url(#ah-f)"/>
+<path class="flow" d="M900 564 V576 H480 V564" marker-end="url(#ah-f)"/>
+<text class="lbl" x="610" y="592">agent tools</text>
+<rect class="z-net" x="14" y="616" width="1392" height="130" rx="14"/>
+<text class="zone" x="32" y="640">Internet</text>
+<g class="ext"><rect x="290" y="660" width="530" height="66" rx="7"/>
+<text class="t" x="302" y="681">Open-Meteo</text>
+<text class="s" x="302" y="698">geocoding and forecast APIs</text>
+<text class="s" x="302" y="714">no API key</text>
+</g>
+<g class="ext"><rect x="850" y="660" width="250" height="66" rx="7"/>
+<text class="t" x="862" y="681">Anthropic API</text>
+<text class="s" x="862" y="698">Messages API</text>
+<text class="s" x="862" y="714">needs ANTHROPIC_API_KEY</text>
+</g>
+<g class="ext"><rect x="1130" y="660" width="250" height="66" rx="7"/>
+<text class="t" x="1142" y="681">RainViewer · Stadia Maps</text>
+<text class="s" x="1142" y="698">radar frames and tiles,</text>
+<text class="s" x="1142" y="714">base map tiles</text>
+</g>
+<path class="use" d="M350 564 V658" marker-end="url(#ah-u)"/>
+<path class="use" d="M760 564 V658" marker-end="url(#ah-u)"/>
+<path class="use" d="M1040 564 V658" marker-end="url(#ah-u)"/>
+<path class="use" d="M1255 290 V658" marker-end="url(#ah-u)"/>
+<text class="lbl" x="1265" y="470">from the browser</text>
+</svg>
