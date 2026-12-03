@@ -10,4 +10,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Domain terms live in `GLOSSARY.md`; use them in names, tests and UI copy.
 
+The code is the source of truth for the architecture; `docs/architecture.svg` is drawn for people. When a change adds, removes or renames something the diagram shows, edit `scripts/draw-architecture.ts` to match the code and run `npm run draw:architecture` in the same change.
+
 Browser console warnings and errors appear in the `next dev` output prefixed `[browser]`; read it after any UI change.
